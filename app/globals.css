@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * MediTrace — "Calm Clinical" design system
+ * Healthcare patient portal. Teal primary (#0891B2) + health green (#059669).
+ * Tokens are HSL channels consumed via hsl(var(--token)) in tailwind.config.ts.
+ */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 28% 17%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 17%;
+
+    --primary: 192 91% 37%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 33% 96%;
+    --secondary-foreground: 215 25% 27%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 186 60% 94%;
+    --accent-foreground: 192 91% 24%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 84% 30%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 32 95% 44%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 221 83% 53%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 192 91% 37%;
+
+    --chart-1: 192 91% 37%;
+    --chart-2: 160 84% 30%;
+    --chart-3: 221 83% 53%;
+    --chart-4: 32 95% 44%;
+    --chart-5: 262 73% 57%;
+
+    --radius: 0.75rem;
+
+    --sidebar: 200 33% 98%;
+    --sidebar-foreground: 215 28% 17%;
+    --sidebar-primary: 192 91% 37%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 186 60% 94%;
+    --sidebar-accent-foreground: 192 91% 24%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 192 91% 37%;
+  }
+
+  .dark {
+    --background: 215 32% 9%;
+    --foreground: 210 40% 96%;
+
+    --card: 215 30% 12%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 215 30% 12%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 188 80% 50%;
+    --primary-foreground: 215 40% 9%;
+
+    --secondary: 215 25% 18%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 215 25% 17%;
+    --muted-foreground: 215 18% 65%;
+
+    --accent: 192 40% 20%;
+    --accent-foreground: 186 70% 80%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 158 64% 44%;
+    --success-foreground: 215 40% 9%;
+
+    --warning: 32 95% 52%;
+    --warning-foreground: 215 40% 9%;
+
+    --info: 217 91% 65%;
+    --info-foreground: 215 40% 9%;
+
+    --border: 215 25% 20%;
+    --input: 215 25% 22%;
+    --ring: 188 80% 50%;
+
+    --chart-1: 188 80% 50%;
+    --chart-2: 158 64% 50%;
+    --chart-3: 217 91% 65%;
+    --chart-4: 32 95% 58%;
+    --chart-5: 262 80% 70%;
+
+    --sidebar: 215 32% 11%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 188 80% 50%;
+    --sidebar-primary-foreground: 215 40% 9%;
+    --sidebar-accent: 192 40% 20%;
+    --sidebar-accent-foreground: 186 70% 80%;
+    --sidebar-border: 215 25% 18%;
+    --sidebar-ring: 188 80% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv05", "cv08", "ss01";
+  }
+
+  /* Tabular figures for clinical data (results, vitals, billing) */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Respect reduced-motion preferences (a11y) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
